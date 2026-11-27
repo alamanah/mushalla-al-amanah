@@ -335,13 +335,6 @@ export default function LaporanKeuanganTab({
                 </tbody>
               </table>
             </div>
-
-            <div className="pt-2 border-t border-gray-100 text-sm text-gray-600">
-              <p className="font-medium text-gray-700 mb-1">Informasi tambahan:</p>
-              <ol className="list-decimal list-inside space-y-0.5">
-                <li>Infaq Buka Puasa: {formatRupiah(laporan.totalBukaPuasa)}</li>
-              </ol>
-            </div>
           </div>
         </div>
       )}
