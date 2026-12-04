@@ -166,7 +166,18 @@ export function buildLaporanKeuangan(
       const matches = rowsPeriode.filter((r) => r.kriteria === k);
       const jumlah = matches.reduce((sum, r) => sum + Number(r[field]), 0);
       const relevan = matches.filter((r) => Number(r[field]) > 0);
-      const keterangan = Array.from(new Set(relevan.map((r) => r.keterangan).filter((v): v is string => !!v))).join(", ");
+      // Gabung teks Keterangan yang unik -- disamakan dulu huruf besar/kecil
+      // & spasi di awal-akhirnya (mis. "Buka puasa" dengan "Buka Puasa"
+      // dianggap SATU teks yang sama, bukan 2 entri terpisah di laporan).
+      // Casing yang dipakai utk tampilan: yang PERTAMA muncul (urut transaksi).
+      const uniqueKeterangan = new Map<string, string>();
+      for (const v of relevan.map((r) => r.keterangan)) {
+        if (!v) continue;
+        const teks = v.trim();
+        const kunci = teks.toLowerCase();
+        if (teks && !uniqueKeterangan.has(kunci)) uniqueKeterangan.set(kunci, teks);
+      }
+      const keterangan = Array.from(uniqueKeterangan.values()).join(", ");
       return { kriteria: k, jumlah, keterangan };
     });
 
